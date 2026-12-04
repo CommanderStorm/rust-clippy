@@ -1,5 +1,4 @@
 #![warn(clippy::empty_enums)]
-// Enable never type to test empty enum lint
 
 enum Empty {}
 //~^ empty_enums
@@ -19,6 +18,17 @@ mod issue15910 {
     enum CfgInsideVariant {
         Variant(#[cfg(false)] String),
     }
+}
+
+#[clippy::msrv = "1.99.0"]
+mod msrv_too_low {
+    enum Empty {}
+}
+
+#[clippy::msrv = "1.100.0"]
+mod msrv_ok {
+    enum Empty {}
+    //~^ empty_enums
 }
 
 fn main() {}
